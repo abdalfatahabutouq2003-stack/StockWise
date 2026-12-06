@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% block title %}Expiration - StockWise{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Expiration monitoring</h1></div>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Expiration date</th><th>Days left</th><th>Status</th><th>Stock</th></tr></thead><tbody>
+{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ p.expiration_date }}</td><td>{{ p.days_left }}</td><td><span class="badge {{ 'danger' if p.status=='Expired' or p.status=='Expiring in 7 days' else ('warning' if p.status=='Expiring in 30 days' else 'success') }}">{{ p.status }}</span></td><td>{{ p.quantity|round(2) }}</td></tr>{% else %}<tr><td colspan="5" class="empty">No expiration dates have been recorded.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

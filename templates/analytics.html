@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Analytics - StockWise{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Industrial engineering analytics</h1></div>
+<section class="panel" style="margin-bottom:16px">
+<h2>ABC inventory analysis</h2>
+<p class="demo-note">Method: annual consumption value = annual demand × unit cost. Products are sorted descending and grouped into A (first 80% of cumulative value), B (next 15%), and C (remaining 5%). This uses recorded/provisional parameters, not current inventory value.</p>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Annual demand</th><th>Unit cost</th><th>Annual consumption value</th><th>Class</th></tr></thead><tbody>{% for p in abc %}<tr><td>{{ p.name }}</td><td>{{ p.annual_demand|round(2) }}</td><td>JOD {{ "%.3f"|format(p.unit_cost) }}</td><td>JOD {{ "%.3f"|format(p.annual_value) }}</td><td><span class="badge {{ 'danger' if p.classification=='A' else ('warning' if p.classification=='B' else 'success') }}">{{ p.classification }}</span></td></tr>{% endfor %}</tbody></table></div>
+</section>
+<section class="panel" style="margin-bottom:16px">
+<h2>Reorder point and EOQ</h2>
+<p class="demo-note">Reorder point = average daily demand × lead time + safety stock. EOQ = √(2DS/H), where D is annual demand, S is ordering cost per order, and H is annual holding cost per unit. Results are provisional when parameters are estimated.</p>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Reorder point</th><th>EOQ</th><th>Est. annual ordering cost</th><th>Est. annual holding cost</th></tr></thead><tbody>{% for p in abc %}<tr><td>{{ p.name }}</td><td>{{ "%.2f"|format(p.reorder_point) }}</td><td>{{ "%.2f"|format(p.eoq) if p.eoq else 'Not available' }}</td><td>JOD {{ "%.3f"|format(p.estimated_ordering_cost) }}</td><td>JOD {{ "%.3f"|format(p.estimated_holding_cost) }}</td></tr>{% endfor %}</tbody></table></div>
+</section>
+<section class="panel">
+<div class="page-head"><h2>Dead stock ({{ dead_days }} days)</h2><form class="toolbar" method="get"><input name="dead_days" type="number" min="1" value="{{ dead_days }}"><button class="btn" type="submit">Apply</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Stock</th><th>Unit cost</th><th>Stock value</th></tr></thead><tbody>{% for p in dead %}<tr><td>{{ p.name }}</td><td>{{ p.quantity|round(2) }}</td><td>JOD {{ "%.3f"|format(p.unit_cost) }}</td><td>JOD {{ "%.3f"|format(p.quantity*p.unit_cost) }}</td></tr>{% else %}<tr><td colspan="4" class="empty">No dead-stock candidates in the selected period.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% endblock %}

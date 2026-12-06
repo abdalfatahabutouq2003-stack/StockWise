@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block title %}Sales - StockWise{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Record sale</h1></div>
+<form class="form-card" method="post" style="margin-bottom:16px"><div class="form-grid">
+<div class="field"><label>Product</label><select name="product_id" required><option value="">Select product</option>{% for p in products %}<option value="{{ p.id }}">{{ p.name }} ({{ p.quantity|round(2) }} available)</option>{% endfor %}</select></div>
+<div class="field"><label>Quantity</label><input name="quantity" type="number" min="0.01" step="0.01" required></div>
+<div class="field"><label>Selling price (JOD)</label><input name="selling_price" type="number" min="0" step="0.001" required></div>
+<div class="field"><label>Sale date</label><input name="sale_date" type="date" value="{{ now if false else '' }}"></div>
+<div class="field"><label>Customer / reference</label><input name="customer"></div>
+<div class="field"><label>Reference number</label><input name="reference_number"></div>
+<div class="field span-2"><label>Notes</label><textarea name="notes"></textarea></div>
+</div><div style="margin-top:16px"><button class="btn" type="submit">Record sale</button></div></form>
+<section class="panel"><h2>Recent sales</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Reference</th><th>Product</th><th>Quantity</th><th>Revenue</th></tr></thead><tbody>{% for s in sales %}<tr><td>{{ s.transaction_date }}</td><td>{{ s.reference_number or '—' }}</td><td>{{ s.product_name }}</td><td>{{ s.quantity|round(2) }}</td><td>JOD {{ "%.3f"|format((s.selling_price or 0)*s.quantity) }}</td></tr>{% else %}<tr><td colspan="5" class="empty">No sales.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

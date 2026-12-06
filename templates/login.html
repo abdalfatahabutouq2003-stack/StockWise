@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}Login - StockWise{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div class="brand-mark">S</div>
+  <h1>Welcome to StockWise</h1>
+  <p>Smarter Inventory. Better Decisions.</p>
+  <form method="post">
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <p class="demo-note">Demo: demo@stockwise.local / StockWise123!</p>
+  <p>New here? <a href="{{ url_for('register') }}"><strong>Create an account</strong></a></p>
+</div>
+{% endblock %}

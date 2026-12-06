@@ -1,0 +1,5 @@
+run = "python app.py"
+entrypoint = "app.py"
+
+[nix]
+channel = "stable-24_05"

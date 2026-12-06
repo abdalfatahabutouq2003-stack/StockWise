@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% block title %}Low Stock - StockWise{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Low-stock management</h1><a class="btn" href="{{ url_for('purchases') }}">Record purchase</a></div>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Current stock</th><th>Reorder level</th><th>Status</th><th>Recommended action</th></tr></thead><tbody>
+{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ p.category_name or '—' }}</td><td>{{ p.quantity|round(2) }}</td><td>{{ p.reorder_level|round(2) }}</td><td><span class="badge {{ 'danger' if p.quantity<=0 else 'warning' }}">{{ 'Out of stock' if p.quantity<=0 else 'Low stock' }}</span></td><td>{{ 'Create urgent purchase order' if p.quantity<=0 else 'Purchase before reaching zero' }}</td></tr>{% else %}<tr><td colspan="6" class="empty">No products require reorder.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

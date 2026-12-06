@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard - StockWise{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Dashboard</h1><span class="demo-note">Demonstration data — replace or reset to use real records.</span></div>
+<section class="cards">
+  <article class="card"><small>Total Products</small><strong>{{ total_products }}</strong></article>
+  <article class="card"><small>Total Units</small><strong>{{ total_units|round(0) }}</strong></article>
+  <article class="card"><small>Inventory Value</small><strong>JOD {{ "%.3f"|format(inventory_value) }}</strong></article>
+  <article class="card"><small>Low Stock</small><strong>{{ low_stock }}</strong></article>
+  <article class="card"><small>Out of Stock</small><strong>{{ out_stock }}</strong></article>
+  <article class="card"><small>Expiring / Expired</small><strong>{{ expiring_7 }} / {{ expired }}</strong></article>
+</section>
+<div class="grid-2">
+  <section class="panel">
+    <h2>Low-stock alerts</h2>
+    {% if low_items %}
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Stock</th><th>Reorder</th></tr></thead><tbody>
+      {% for p in low_items %}<tr><td>{{ p.name }}</td><td>{{ p.quantity|round(2) }}</td><td>{{ p.reorder_level|round(2) }}</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% else %}<div class="empty">No low-stock products.</div>{% endif %}
+  </section>
+  <section class="panel">
+    <h2>Top-selling products</h2>
+    {% if top %}<div class="table-wrap"><table><thead><tr><th>Product</th><th>Units sold</th></tr></thead><tbody>
+      {% for p in top %}<tr><td>{{ p.name }}</td><td>{{ p.sold|default(0)|round(2) }}</td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<div class="empty">No sales yet.</div>{% endif %}
+  </section>
+</div>
+<section class="panel" style="margin-top:16px">
+  <h2>Recent transactions</h2>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Type</th><th>Quantity</th><th>Stock change</th></tr></thead><tbody>
+    {% for t in transactions %}<tr><td>{{ t.transaction_date }}</td><td>{{ t.product_name }}</td><td><span class="badge {{ 'success' if t.movement_type=='Purchase' else ('danger' if t.movement_type=='Sale' else 'warning') }}">{{ t.movement_type }}</span></td><td>{{ t.quantity|round(2) }}</td><td>{{ t.previous_stock|round(2) }} → {{ t.new_stock|round(2) }}</td></tr>{% else %}<tr><td colspan="5" class="empty">No transactions.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

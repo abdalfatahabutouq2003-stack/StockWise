@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% block title %}Transactions - StockWise{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Inventory transactions</h1><form class="toolbar"><select name="movement"><option value="">All types</option>{% for m in ['Purchase','Sale','Adjustment','Return'] %}<option value="{{ m }}" {{ 'selected' if request.args.get('movement')==m }}>{{ m }}</option>{% endfor %}</select><button class="btn" type="submit">Filter</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Date</th><th>Reference</th><th>Product</th><th>Type</th><th>Quantity</th><th>Previous</th><th>New</th><th>Notes</th></tr></thead><tbody>
+{% for t in transactions %}<tr><td>#{{ t.id }}</td><td>{{ t.transaction_date }}</td><td>{{ t.reference_number or '—' }}</td><td>{{ t.product_name }}</td><td><span class="badge {{ 'success' if t.movement_type=='Purchase' else ('danger' if t.movement_type=='Sale' else 'warning') }}">{{ t.movement_type }}</span></td><td>{{ t.quantity|round(2) }}</td><td>{{ t.previous_stock|round(2) }}</td><td>{{ t.new_stock|round(2) }}</td><td>{{ t.notes or '—' }}</td></tr>{% else %}<tr><td colspan="9" class="empty">No transactions.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

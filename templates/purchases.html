@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block title %}Purchases - StockWise{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Record purchase</h1></div>
+<form class="form-card" method="post" style="margin-bottom:16px"><div class="form-grid">
+<div class="field"><label>Supplier</label><select name="supplier_id"><option value="">Select supplier</option>{% for s in suppliers %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+<div class="field"><label>Product</label><select name="product_id" required><option value="">Select product</option>{% for p in products %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></div>
+<div class="field"><label>Quantity</label><input name="quantity" type="number" min="0.01" step="0.01" required></div>
+<div class="field"><label>Unit cost (JOD)</label><input name="unit_cost" type="number" min="0" step="0.001" required></div>
+<div class="field"><label>Purchase date</label><input name="purchase_date" type="date"></div>
+<div class="field"><label>Reference number</label><input name="reference_number"></div>
+<div class="field span-2"><label>Notes</label><textarea name="notes"></textarea></div>
+</div><div style="margin-top:16px"><button class="btn" type="submit">Record purchase</button></div></form>
+<section class="panel"><h2>Recent purchases</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Reference</th><th>Product</th><th>Quantity</th><th>Cost</th></tr></thead><tbody>{% for p in purchases %}<tr><td>{{ p.transaction_date }}</td><td>{{ p.reference_number or '—' }}</td><td>{{ p.product_name }}</td><td>{{ p.quantity|round(2) }}</td><td>JOD {{ "%.3f"|format((p.unit_cost or 0)*p.quantity) }}</td></tr>{% else %}<tr><td colspan="5" class="empty">No purchases.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

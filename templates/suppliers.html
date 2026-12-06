@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}Suppliers - StockWise{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Suppliers</h1></div>
+<form class="form-card" method="post" style="margin-bottom:16px"><div class="form-grid">
+<div class="field"><label>Name *</label><input name="name" required></div>
+<div class="field"><label>Contact person</label><input name="contact_person"></div>
+<div class="field"><label>Phone</label><input name="phone"></div>
+<div class="field"><label>Email</label><input name="email" type="email"></div>
+<div class="field"><label>Address</label><input name="address"></div>
+<div class="field"><label>Notes</label><input name="notes"></div>
+</div><div style="margin-top:16px"><button class="btn" type="submit">Add supplier</button></div></form>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Contact</th><th>Phone</th><th>Email</th><th>Address</th><th>Products</th><th>Actions</th></tr></thead><tbody>
+{% for s in suppliers %}<tr><td><strong>{{ s.name }}</strong></td><td>{{ s.contact_person or '—' }}</td><td>{{ s.phone or '—' }}</td><td>{{ s.email or '—' }}</td><td>{{ s.address or '—' }}</td><td>{{ s.product_count }}</td><td><form method="post" action="{{ url_for('supplier_delete',supplier_id=s.id) }}" onsubmit="return confirm('Delete this supplier?')"><button class="btn small danger" type="submit">Delete</button></form></td></tr>{% else %}<tr><td colspan="7" class="empty">No suppliers.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
